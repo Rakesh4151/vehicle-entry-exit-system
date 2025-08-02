@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Vehicle Entry/Exit System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        .input-container {
+            position: relative;
+        }
+        .input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #27ae60);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-color), #c0392b);
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .entry-details {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            display: none;
+        }
+        .entry-details.show {
+            display: block;
+        }
+        .entry-details h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .detail-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .detail-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .detail-item.vehicle i {
+            color: var(--primary-color);
+        }
+        .detail-item.entry i {
+            color: var(--success-color);
+        }
+        .detail-item.exit i {
+            color: var(--danger-color);
+        }
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .detail-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .exit-link-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .exit-link-container h3 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        .exit-link {
+            display: inline-block;
+            background-color: var(--light-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            word-break: break-all;
+            max-width: 100%;
+        }
+        .exit-link:hover {
+            background-color: #e0e0e0;
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        .exit-btn {
+            margin-top: 20px;
+        }
+        .records-section {
+            margin-top: 40px;
+        }
+        .records-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        .records-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .record-item:last-child {
+            border-bottom: none;
+        }
+        .record-item:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+        .record-vehicle {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .record-time {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .empty-records {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-car"></i> College Vehicle Entry/Exit System</h1>
+            <p>Track vehicle entry and exit times efficiently</p>
+        </div>
+        
+        <div class="content">
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label for="vehicleNumber">Vehicle Number</label>
+                    <div class="input-container">
+                        <i class="fas fa-car-side"></i>
+                        <input type="text" id="vehicleNumber" class="form-control" placeholder="Enter vehicle number (e.g., ABC-1234)" required>
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button type="submit" class="btn">
+                        <i class="fas fa-sign-in-alt"></i> Mark Entry
+                    </button>
+                </div>
+            </form>
+            
+            <div class="entry-details" id="entryDetails">
+                <h2>Vehicle Entry Details</h2>
+                
+                <div class="detail-grid">
+                    <div class="detail-item vehicle">
+                        <i class="fas fa-car"></i>
+                        <div class="detail-value" id="detailVehicle">-</div>
+                        <div class="detail-label">Vehicle Number</div>
+                    </div>
+                    
+                    <div class="detail-item entry">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <div class="detail-value" id="detailEntry">-</div>
+                        <div class="detail-label">Entry Time</div>
+                    </div>
+                    
+                    <div class="detail-item exit">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <div class="detail-value" id="detailExit">Not exited</div>
+                        <div class="detail-label">Exit Time</div>
+                    </div>
+                </div>
+                
+                <div class="exit-link-container">
+                    <h3>Exit Link</h3>
+                    <a href="#" class="exit-link" id="exitLink">-</a>
+                    <div class="btn-container exit-btn">
+                        <button class="btn btn-danger" id="markExitBtn">
+                            <i class="fas fa-sign-out-alt"></i> Mark Exit Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="records-section">
+                <h2 class="records-title">Recent Vehicle Entries</h2>
+                <div class="records-container" id="recordsContainer">
+                    <div class="empty-records">No vehicle entries recorded yet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Entry recorded successfully!</span>
+    </div>
+    
+    <script>
+        // DOM elements
+        const vehicleForm = document.getElementById('vehicleForm');
+        const vehicleNumberInput = document.getElementById('vehicleNumber');
+        const entryDetails = document.getElementById('entryDetails');
+        const detailVehicle = document.getElementById('detailVehicle');
+        const detailEntry = document.getElementById('detailEntry');
+        const detailExit = document.getElementById('detailExit');
+        const exitLink = document.getElementById('exitLink');
+        const markExitBtn = document.getElementById('markExitBtn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const recordsContainer = document.getElementById('recordsContainer');
+        
+        // Initialize vehicle records from localStorage
+        let vehicleRecords = JSON.parse(localStorage.getItem('vehicleRecords')) || [];
+        
+        // Check if we need to mark exit from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const exitVehicleNumber = urlParams.get('exit');
+        
+        if (exitVehicleNumber) {
+            markExit(exitVehicleNumber);
+        }
+        
+        // Update records display on page load
+        updateRecordsDisplay();
+        
+        // Form submission event
+        vehicleForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const vehicleNumber = vehicleNumberInput.value.trim().toUpperCase();
+            
+            if (!vehicleNumber) {
+                showNotification('Please enter a valid vehicle number', 'error');
+                return;
+            }
+            
+            // Check if vehicle is already in the system without exit
+            const existingRecord = vehicleRecords.find(record => 
+                record.vehicleNumber === vehicleNumber && !record.exitTime
+            );
+            
+            if (existingRecord) {
+                showNotification('This vehicle is already in the system. Please mark exit first.', 'error');
+                displayEntryDetails(existingRecord);
+                return;
+            }
+            
+            // Create new entry record
+            const now = new Date();
+            const entryTime = formatDateTime(now);
+            
+            const newRecord = {
+                vehicleNumber,
+                entryTime,
+                entryTimestamp: now.getTime(),
+                exitTime: null,
+                exitTimestamp: null
+            };
+            
+            // Add to records
+            vehicleRecords.unshift(newRecord);
+            localStorage.setItem('vehicleRecords', JSON.stringify(vehicleRecords));
+            
+            // Display entry details
+            displayEntryDetails(newRecord);
+            
+            // Show notification
+            showNotification('Vehicle entry recorded successfully!');
+            
+            // Update records display
+            updateRecordsDisplay();
+            
+            // Reset form
+            vehicleForm.reset();
+        });
+        
+        // Mark exit button event
+        markExitBtn.addEventListener('click', function() {
+            const vehicleNumber = detailVehicle.textContent;
+            markExit(vehicleNumber);
+        });
+        
+        // Function to mark exit
+        function markExit(vehicleNumber) {
+            const recordIndex = vehicleRecords.findIndex(record => 
+                record.vehicleNumber === vehicleNumber && !record.exitTime
+            );
+            
+            if (recordIndex === -1) {
+                showNotification('Vehicle not found or already exited', 'error');
+                return;
+            }
+            
+            const now = new Date();
+            const exitTime = formatDateTime(now);
+            
+            // Update record with exit time
+            vehicleRecords[recordIndex].exitTime = exitTime;
+            vehicleRecords[recordIndex].exitTimestamp = now.getTime();
+            
+            // Save to localStorage
+            localStorage.setItem('vehicleRecords', JSON.stringify(vehicleRecords));
+            
+            // Update display
+            detailExit.textContent = exitTime;
+            markExitBtn.disabled = true;
+            markExitBtn.innerHTML = '<i class="fas fa-check"></i> Exited';
+            
+            // Show notification
+            showNotification('Vehicle exit recorded successfully!');
+            
+            // Update records display
+            updateRecordsDisplay();
+            
+            // If we came from URL parameter, show the details
+            if (urlParams.get('exit')) {
+                displayEntryDetails(vehicleRecords[recordIndex]);
+            }
+        }
+        
+        // Function to display entry details
+        function displayEntryDetails(record) {
+            detailVehicle.textContent = record.vehicleNumber;
+            detailEntry.textContent = record.entryTime;
+            detailExit.textContent = record.exitTime || 'Not exited';
+            
+            // Generate exit link
+            const exitUrl = `${window.location.origin}${window.location.pathname}?exit=${record.vehicleNumber}`;
+            exitLink.href = exitUrl;
+            exitLink.textContent = exitUrl;
+            
+            // Update exit button
+            if (record.exitTime) {
+                markExitBtn.disabled = true;
+                markExitBtn.innerHTML = '<i class="fas fa-check"></i> Exited';
+            } else {
+                markExitBtn.disabled = false;
+                markExitBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Mark Exit Now';
+            }
+            
+            // Show entry details
+            entryDetails.classList.add('show');
+        }
+        
+        // Function to update records display
+        function updateRecordsDisplay() {
+            if (vehicleRecords.length === 0) {
+                recordsContainer.innerHTML = '<div class="empty-records">No vehicle entries recorded yet</div>';
+                return;
+            }
+            
+            let recordsHTML = '';
+            
+            vehicleRecords.forEach(record => {
+                recordsHTML += `
+                    <div class="record-item">
+                        <div>
+                            <div class="record-vehicle">${record.vehicleNumber}</div>
+                            <div class="record-time">Entry: ${record.entryTime}</div>
+                            ${record.exitTime ? `<div class="record-time">Exit: ${record.exitTime}</div>` : ''}
+                        </div>
+                        <div>
+                            ${!record.exitTime ? 
+                                `<button class="btn btn-danger" onclick="markExit('${record.vehicleNumber}')">
+                                    <i class="fas fa-sign-out-alt"></i> Exit
+                                </button>` : 
+                                '<span class="btn btn-success"><i class="fas fa-check"></i> Completed</span>'
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+            
+            recordsContainer.innerHTML = recordsHTML;
+        }
+        
+        // Function to format date and time
+        function formatDateTime(date) {
+            const options = {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            
+            return date.toLocaleString('en-US', options);
+        }
+        
+        // Function to show notification
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === 'error') {
+                notification.classList.add('error');
+                notification.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else {
+                notification.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
